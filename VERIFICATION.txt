@@ -1,0 +1,44 @@
+UNCONDITIONAL FOLKMAN PROOF — RELEASE VERIFICATION
+Checked at: 2026-11-30T04:42:12.068756+00:00
+Source: FolkmanComplement.lean
+SHA256: 82976353c18b20637138aa7b637ca8d151792077cb4f95cab42dd736b86284fd
+mathlib commit: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+The main theorem is closed: no rr / girth Ramsey argument.
+
+$ lean --version
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+exit_code: 0
+
+$ lake build
+Build completed successfully (756 jobs).
+exit_code: 0
+
+$ lake env lean FolkmanComplement.lean
+(no diagnostics)
+exit_code: 0
+
+$ lake env lean CheckAxioms.lean
+FolkmanComplement.folkman_complement_P2_P3_exists :
+  ∃ n G, FolkmanComplement.ArrowsTriangle G 2 ∧ FolkmanComplement.p2UnionP3ᶜ.Free G
+FolkmanComplement.folkman_number_exists :
+  ∃ N, FolkmanComplement.FolkmanOrder 2 N ∧ ∀ m < N, ¬FolkmanComplement.FolkmanOrder 2 m
+FolkmanComplement.Partite.cleanBoundaryHost_nonempty {A X J : Type} {F : SimpleGraph A} {G : SimpleGraph X}
+  {vertical : J → F ↪g G} (P : FolkmanComplement.Partite.Picture F G vertical) (e : ↑G.edgeSet) :
+  Nonempty (FolkmanComplement.Partite.CleanBoundaryHost P e)
+'FolkmanComplement.Partite.bipartite_partite_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FolkmanComplement.Partite.finite_partite_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FolkmanComplement.Partite.cleanBoundaryHost_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FolkmanComplement.Partite.exists_folkman_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FolkmanComplement.folkman_complement_P2_P3_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FolkmanComplement.folkman_number_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+SOURCE AUDIT (complete delivered source)
+sorry/admit tokens: 0
+native_decide tokens: 0
+custom axiom declarations: 0
+unsafe declarations / implemented_by: 0
+former TriangleGirthRamsey premise: 0
+
+Expected final axiom dependency set: [propext, Classical.choice, Quot.sound]
+All recorded commands passed.
